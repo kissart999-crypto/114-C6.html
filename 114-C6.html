@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第六課《我愛鹿港》教學互動-柔和淺色版</title>
+    <style>
+        * { box-sizing: border-box; }
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: "標楷體", "DFKai-SB", "BiauKai", serif;
+            /* 淺古米色底：保護視力、視覺柔和、帶有古樸質感 */
+            background-color: #F4F1EA; 
+        }
+
+        /* 置頂區域 */
+        .header-area {
+            height: 16vh;
+            background-color: #E8E2D5;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 3px solid #D35400; /* 保留磚紅線條點綴 */
+            z-index: 100;
+        }
+
+        .lesson-title {
+            color: #8D4431; /* 深磚紅棕色文字 */
+            font-size: 26px; 
+            margin-bottom: 5px;
+            letter-spacing: 2px;
+        }
+
+        .nav-header {
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            padding: 0 10px;
+        }
+
+        .nav-btn {
+            color: #5D4037;
+            background: none;
+            border: 2px solid #D7CCC8;
+            padding: 8px 15px;
+            font-size: 1.4vw;
+            cursor: pointer;
+            border-radius: 6px;
+            font-family: "標楷體";
+            transition: 0.3s;
+        }
+
+        .nav-btn.active {
+            background-color: #D35400;
+            border-color: #BA4A00;
+            color: #FFFFFF;
+            font-weight: bold;
+        }
+
+        /* 主容器 */
+        .main-container {
+            display: flex;
+            height: 84vh;
+            width: 100vw;
+        }
+
+        .tab-panel {
+            display: none;
+            width: 100%;
+            height: 100%;
+        }
+
+        .tab-panel.active {
+            display: flex;
+        }
+
+        /* 每一欄 */
+        .group-column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #E0DBCF;
+            padding: 20px 15px;
+        }
+
+        /* 淺色交替 */
+        .group-column:nth-child(even) { background-color: #EFEBE1; }
+        .group-column:last-child { border-right: none; }
+
+        /* 組別標籤 */
+        .group-label {
+            background-color: #8D4431;
+            color: #FFFFFF;
+            text-align: center;
+            font-size: 2vw;
+            padding: 8px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        /* 題目內容：30級標楷體 */
+        .question-content {
+            flex: 2;
+            display: flex;
+            align-items: center;
+            color: #3E2723;
+            font-size: 2.6vw; 
+            line-height: 1.6;
+            text-align: justify;
+        }
+
+        /* 答案區域 */
+        .ans-display-area {
+            flex: 1.5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px 0;
+            background-color: #FFFFFF;
+            border-radius: 12px;
+            border: 2px dashed #D35400;
+        }
+
+        .ans-text {
+            display: none;
+            font-size: 2.2vw;
+            color: #C0392B; /* 答案改為顯眼的深紅色 */
+            font-weight: bold;
+            text-align: center;
+            padding: 5px;
+        }
+
+        .ans-toggle {
+            height: 7vh;
+            width: 100%;
+            font-size: 1.2vw;
+            cursor: pointer;
+            background-color: #A1887F;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 8px;
+            font-family: "標楷體";
+        }
+
+        .ans-toggle.active { background-color: #5D4037; }
+    </style>
+</head>
+<body>
+
+    <div class="header-area">
+        <div class="lesson-title">第六課 我愛鹿港</div>
+        <div class="nav-header">
+            <button class="nav-btn active" onclick="showTab(0)">一、課文大意</button>
+            <button class="nav-btn" onclick="showTab(1)">二、語文焦點</button>
+            <button class="nav-btn" onclick="showTab(2)">三、字音字形</button>
+            <button class="nav-btn" onclick="showTab(3)">四、閱讀理解</button>
+            <button class="nav-btn" onclick="showTab(4)">五、寫作練習</button>
+        </div>
+    </div>
+
+    <div class="main-container" id="container">
+        </div>
+
+    <script>
+        const lessonData = [
+            {
+                title: "一、課文大意",
+                questions: [
+                    ["【原因】課文中提到鹿港地名的由來，與什麼動物有關？", "鹿群 (昔日常有鹿群聚集)"],
+                    ["【特點】作者在九曲巷中看到什麼樣的建築特色？", "紅磚圍牆、彎曲的小巷"],
+                    ["【特點】在龍山寺的建築中，哪一部分雕刻精美且色彩古樸？", "門窗與樑柱上的木雕"],
+                    ["【感受】參觀完古蹟後，作者對鹿港有什麼樣的感覺？", "古意盎然、充滿文化魅力"],
+                    ["【感受】這篇課文表達了作者對家鄉什麼樣的情感？", "熱愛家鄉與認同傳統文化"]
+                ]
+            },
+            {
+                title: "二、語文焦點",
+                questions: [
+                    ["「古色古香」是用來形容什麼樣的事物？", "具備古代風格且充滿雅緻氣息"],
+                    ["課文中形容氣氛非常濃厚，用了「古意」搭配哪一個詞？", "盎然 (古意盎然)"],
+                    ["「紅磚巷、紅磚牆」，課文重複使用紅磚是為了強調什麼？", "鹿港古樸、溫暖的視覺色彩"],
+                    ["「九曲巷」除了防盜，主要是為了阻擋什麼自然現象？", "冬天的強風 (九降風)"],
+                    ["請找出課文中描寫聲音且屬於疊字詞的詞語。", "笑聲盈盈"]
+                ]
+            },
+            {
+                title: "三、字音字形",
+                questions: [
+                    ["「巷」弄的「巷」字，上方的部首是什麼？", "巳部"],
+                    ["「鎮」長與「填」補，這兩個字左邊的部首分別為何？", "金部 / 土部"],
+                    ["改錯字：鹿港的小吃風味「決」佳，值得一試。", "決 → 絕 (絕佳)"],
+                    ["寫出國字：作者在龍山寺看見許多精美的「ㄉㄧㄠ」刻。", "雕"],
+                    ["形近字：分辨「巷」與「港」的讀音與意義差異。", "ㄒㄧㄤˋ(弄) / ㄍㄤˇ(口)"]
+                ]
+            },
+            {
+                title: "四、閱讀理解",
+                questions: [
+                    ["【提取】作者在鹿港的街道上，發現最普遍的建築材料是什麼？", "紅磚"],
+                    ["【推論】為何作者說鹿港像是一座「活的博物館」？", "因為古蹟就存在於日常生活中"],
+                    ["【整合】九曲巷的建築設計，展現了老祖先什麼樣的智慧？", "防風避難、適應氣候的智慧"],
+                    ["【比較】鹿港的「現在」與「過去」，在課文中如何連結？", "透過古蹟的保存與人們的遊覽"],
+                    ["【評估】你認為作者為什麼要在文章開頭先解釋地名由來？", "讓讀者先認識地方的歷史背景"]
+                ]
+            },
+            {
+                title: "五、寫作練習",
+                questions: [
+                    ["用「不但……也……」形容龍山寺的建築特點。", "龍山寺不但規模宏大，木雕也極為精美"],
+                    ["用「不只……還……」描述九曲巷的功能。", "九曲巷不只可以擋風，還能防禦盜匪"],
+                    ["運用文中「……盈盈」的短語造句描述同樂會。", "同學臉上笑聲盈盈，心情愉快"],
+                    ["用遞進複句（不但……更是……）讚美鹿港小吃。", "鹿港小吃不但美味，更是文化的傳承"],
+                    ["練習課文短語「古色古香」，描述一個參觀過的地方。", "那間圖書館古色古香，充滿書卷氣"]
+                ]
+            }
+        ];
+
+        function init() {
+            const container = document.getElementById('container');
+            lessonData.forEach((section, sIdx) => {
+                const panel = document.createElement('div');
+                panel.className = `tab-panel ${sIdx === 0 ? 'active' : ''}`;
+                panel.id = `panel${sIdx}`;
+                
+                section.questions.forEach((q, qIdx) => {
+                    const col = document.createElement('div');
+                    col.className = 'group-column';
+                    col.innerHTML = `
+                        <div class="group-label">${['一','二','三','四','五'][qIdx]}</div>
+                        <div class="question-content">${q[0]}</div>
+                        <div class="ans-display-area"><div class="ans-text">${q[1]}</div></div>
+                        <button class="ans-toggle" onclick="toggleAns(this)">顯示答案</button>
+                    `;
+                    panel.appendChild(col);
+                });
+                container.appendChild(panel);
+            });
+        }
+
+        function showTab(n) {
+            const btns = document.querySelectorAll('.nav-btn');
+            const panels = document.querySelectorAll('.tab-panel');
+            btns.forEach((b, i) => b.className = i === n ? 'nav-btn active' : 'nav-btn');
+            panels.forEach((p, i) => p.className = i === n ? 'tab-panel active' : 'tab-panel');
+        }
+
+        function toggleAns(btn) {
+            const ansText = btn.parentElement.querySelector('.ans-text');
+            if (ansText.style.display === 'block') {
+                ansText.style.display = 'none';
+                btn.innerText = '顯示答案';
+                btn.classList.remove('active');
+            } else {
+                ansText.style.display = 'block';
+                btn.innerText = '隱藏答案';
+                btn.classList.add('active');
+            }
+        }
+
+        init();
+    </script>
+</body>
+</html>
